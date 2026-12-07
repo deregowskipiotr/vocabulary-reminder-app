@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { 
   Volume2, 
   Eye, 
@@ -11,6 +12,9 @@ import {
 } from 'lucide-react';
 import type { VocabularyEntry } from '@/data/vocabulary.types';
 import { MetallicButton } from '@/ui/MetallicButton';
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
+const EXIT_EASE = [0.4, 0, 0.2, 1] as const;
 
 interface WordCardProps {
   word: VocabularyEntry;
@@ -31,9 +35,12 @@ export const WordCard: React.FC<WordCardProps> = ({
   onSpeak,
   isSpeaking,
 }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <article className="relative w-full glass-panel p-4 sm:p-7 md:p-10 border border-decor/20 rounded-md shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] overflow-hidden">
-      <div key={word.id} className="mobile-word-transition">
+      <div className="mobile-word-stage">
+        <div key={word.id} className="mobile-word-transition">
         {/* Top Metadata Row: Level Badge, Part of Speech & Word Index */}
         <div className="flex items-center justify-between gap-2.5 pb-4 sm:pb-6 border-b border-white/10 flex-wrap">
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -120,41 +127,121 @@ export const WordCard: React.FC<WordCardProps> = ({
               onClick={onTogglePolish}
               aria-expanded={isPolishRevealed}
               leftIcon={
-                isPolishRevealed ? (
-                  <EyeOff className="w-3.5 h-3.5 text-text-muted" />
-                ) : (
-                  <Eye className="w-3.5 h-3.5 text-decor-soft" />
-                )
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={isPolishRevealed ? 'hide' : 'show'}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: LUXURY_EASE }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    {isPolishRevealed ? (
+                      <EyeOff className="w-3.5 h-3.5 text-text-muted" />
+                    ) : (
+                      <Eye className="w-3.5 h-3.5 text-decor-soft" />
+                    )}
+                  </motion.span>
+                </AnimatePresence>
               }
             >
               {isPolishRevealed ? 'Hide Polish explanation' : 'Show Polish explanation'}
             </MetallicButton>
           </div>
 
-          {/* Polish Content Container with smooth 420ms mobile accordion & stagger */}
-          <div
-            className={`mobile-polish-accordion ${isPolishRevealed ? 'is-expanded' : ''}`}
-          >
-            <div>
-              <div className="mobile-polish-content p-3 sm:p-4 rounded-md bg-decor/10 border border-decor/30 space-y-2">
-                <span className="text-xs font-semibold text-decor-soft uppercase block">
-                  Polskie odpowiedniki
-                </span>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {word.polishMeaning.map((meaning, idx) => (
-                    <span
-                      key={meaning}
-                      style={{ animationDelay: `${idx * 45}ms` }}
-                      className="mobile-polish-badge inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-md bg-main/80 border border-decor/40 text-text"
-                    >
-                      <BookmarkCheck className="w-3.5 h-3.5 text-moonlight-cyan" />
-                      {meaning}
+          {/* Polish Content Container with interruptible Framer Motion reveal (mobile & desktop) */}
+          <AnimatePresence initial={false}>
+            {isPolishRevealed && (
+              <motion.div
+                key="polish-explanation-drawer"
+                initial={
+                  shouldReduceMotion
+                    ? { height: 'auto', opacity: 1 }
+                    : { height: 0, opacity: 0 }
+                }
+                animate={{
+                  height: 'auto',
+                  opacity: 1,
+                  transition: shouldReduceMotion
+                    ? { duration: 0 }
+                    : {
+                        height: { duration: 0.42, ease: LUXURY_EASE },
+                        opacity: { duration: 0.18, ease: 'easeOut' },
+                      },
+                }}
+                exit={
+                  shouldReduceMotion
+                    ? { height: 0, opacity: 0, transition: { duration: 0 } }
+                    : {
+                        height: 0,
+                        opacity: 0,
+                        transition: {
+                          height: { duration: 0.3, ease: EXIT_EASE },
+                          opacity: { duration: 0.2, ease: 'easeIn' },
+                        },
+                      }
+                }
+                className="overflow-hidden"
+              >
+                <div className="pt-3 sm:pt-4">
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { y: -8 }}
+                    animate={{
+                      y: 0,
+                      transition: shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.38, ease: LUXURY_EASE },
+                    }}
+                    exit={
+                      shouldReduceMotion
+                        ? { y: 0 }
+                        : {
+                            y: -6,
+                            transition: { duration: 0.22, ease: EXIT_EASE },
+                          }
+                    }
+                    className="p-3 sm:p-4 rounded-md bg-decor/10 border border-decor/30 space-y-2"
+                  >
+                    <span className="text-xs font-semibold text-decor-soft uppercase block">
+                      Polskie odpowiedniki
                     </span>
-                  ))}
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {word.polishMeaning.map((meaning, idx) => (
+                        <motion.span
+                          key={meaning}
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: shouldReduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  duration: 0.3,
+                                  delay: 0.08 + idx * 0.045,
+                                  ease: LUXURY_EASE,
+                                },
+                          }}
+                          exit={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : {
+                                  opacity: 0,
+                                  y: 3,
+                                  transition: { duration: 0.14, ease: EXIT_EASE },
+                                }
+                          }
+                          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-md bg-main/80 border border-decor/40 text-text"
+                        >
+                          <BookmarkCheck className="w-3.5 h-3.5 text-moonlight-cyan" />
+                          {meaning}
+                        </motion.span>
+                      ))}
+                    </div>
+                  </motion.div>
                 </div>
-              </div>
-            </div>
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
       {/* Examples in Context */}
@@ -226,6 +313,7 @@ export const WordCard: React.FC<WordCardProps> = ({
           )}
         </div>
       )}
+      </div>
       </div>
     </article>
   );
