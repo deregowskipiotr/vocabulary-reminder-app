@@ -3545,5 +3545,282 @@
       "gain traction",
       "build up speed"
     ]
+  },
+  {
+    "id": "to-adorn",
+    "term": "to adorn",
+    "partOfSpeech": ["verb"],
+    "level": "C1",
+    "definition": "To decorate something or someone and make them look more attractive, especially by adding something special.",
+    "polishMeaning": [
+      "ozdabiać",
+      "przyozdabiać",
+      "zdobić"
+    ],
+    "examples": [
+      "Fresh flowers adorned the tables at the wedding reception.",
+      "The walls of the historic library are adorned with oil paintings and carved wooden panels."
+    ],
+    "collocations": [
+      "be adorned with",
+      "adorn the walls",
+      "adorn a room",
+      "adorn a building"
+    ],
+    "usageNote": "Formal or literary. Very often used in the passive voice with 'with': be adorned with flowers, jewels, or artwork.",
+    "synonyms": [
+      "decorate",
+      "ornament",
+      "embellish"
+    ]
+  },
+  {
+    "id": "homicide",
+    "term": "homicide",
+    "partOfSpeech": ["noun"],
+    "level": "C1",
+    "definition": "The act of one human being killing another, especially as a crime investigated by the police.",
+    "polishMeaning": [
+      "zabójstwo",
+      "morderstwo"
+    ],
+    "examples": [
+      "Detectives opened a homicide investigation after the body was discovered.",
+      "According to the annual report, the city's homicide rate has fallen over the past five years."
+    ],
+    "collocations": [
+      "homicide rate",
+      "homicide investigation",
+      "homicide detective",
+      "commit homicide"
+    ],
+    "usageNote": "Formal and legal, especially common in American English and news reporting. Can be countable (a homicide) or uncountable (charged with homicide).",
+    "synonyms": [
+      "murder",
+      "killing",
+      "unlawful killing"
+    ]
+  },
+  {
+    "id": "salient",
+    "term": "salient",
+    "partOfSpeech": ["adjective"],
+    "level": "C2",
+    "definition": "Most important, noticeable, or relevant in a particular situation or argument.",
+    "polishMeaning": [
+      "najważniejszy",
+      "kluczowy",
+      "istotny",
+      "wyróżniający się"
+    ],
+    "examples": [
+      "At the end of the meeting, she summarised the most salient points for the team.",
+      "The report highlights several salient features of the new economic policy."
+    ],
+    "collocations": [
+      "salient point",
+      "salient feature",
+      "salient fact",
+      "most salient"
+    ],
+    "usageNote": "Formal and academic. Almost always used before a noun (a salient point), especially when summarising arguments, findings, or key details.",
+    "synonyms": [
+      "key",
+      "notable",
+      "prominent"
+    ]
+  },
+  {
+    "id": "preponderance",
+    "term": "preponderance",
+    "partOfSpeech": ["noun"],
+    "level": "C2",
+    "definition": "A much larger number, amount, or strength of one thing compared with others.",
+    "polishMeaning": [
+      "przewaga",
+      "większość",
+      "dominacja"
+    ],
+    "examples": [
+      "There is a preponderance of young families living in this new neighbourhood.",
+      "The committee reached its decision based on the preponderance of scientific evidence."
+    ],
+    "collocations": [
+      "a preponderance of",
+      "preponderance of evidence",
+      "overwhelming preponderance"
+    ],
+    "usageNote": "Very formal and mostly used in the singular followed by 'of': a preponderance of evidence. In US law, 'preponderance of the evidence' is a standard of proof in civil cases.",
+    "synonyms": [
+      "majority",
+      "dominance",
+      "predominance"
+    ]
+  },
+  {
+    "id": "to-resort-to-something",
+    "term": "to resort to something",
+    "partOfSpeech": ["phrasal verb"],
+    "level": "C1",
+    "definition": "To do something unpleasant, extreme, or undesirable because you feel you have no other choice.",
+    "polishMeaning": [
+      "uciekać się do czegoś",
+      "sięgać po coś (w ostateczności)"
+    ],
+    "examples": [
+      "We should solve this disagreement through discussion rather than resorting to threats.",
+      "When negotiations broke down, the workers felt forced to resort to strike action."
+    ],
+    "collocations": [
+      "resort to violence",
+      "resort to drastic measures",
+      "resort to legal action",
+      "be forced to resort to"
+    ],
+    "usageNote": "Followed by a noun or an -ing form (resort to lying, resort to force), never by an infinitive. It almost always implies a negative or last-choice action.",
+    "synonyms": [
+      "turn to",
+      "fall back on",
+      "make use of"
+    ]
+  },
+  {
+    "id": "to-chronicle",
+    "term": "to chronicle",
+    "partOfSpeech": ["verb"],
+    "level": "C1",
+    "definition": "To record and describe a series of real events in detail and in the order in which they happened.",
+    "polishMeaning": [
+      "dokumentować",
+      "opisywać kronikarsko",
+      "relacjonować przebieg wydarzeń"
+    ],
+    "examples": [
+      "The documentary chronicles the band's rise from small club gigs to international fame.",
+      "Her book carefully chronicles the social changes that reshaped the country during the 1990s."
+    ],
+    "collocations": [
+      "chronicle the history of",
+      "chronicle the rise of",
+      "chronicle events",
+      "chronicle someone's life"
+    ],
+    "usageNote": "Formal and often used about books, films, articles, or documentaries. Also used as a noun ('a chronicle') meaning a written record of historical events.",
+    "synonyms": [
+      "record",
+      "document",
+      "recount"
+    ]
+  },
+  {
+    "id": "stringent",
+    "term": "stringent",
+    "partOfSpeech": ["adjective"],
+    "level": "C1",
+    "definition": "Very strict, exact, and carefully enforced, especially regarding rules, standards, or safety controls.",
+    "polishMeaning": [
+      "rygorystyczny",
+      "surowy",
+      "restrykcyjny"
+    ],
+    "examples": [
+      "Airlines must follow stringent safety regulations before every flight.",
+      "The university introduced more stringent requirements for applicants to the medical programme."
+    ],
+    "collocations": [
+      "stringent rules",
+      "stringent regulations",
+      "stringent safety standards",
+      "stringent criteria"
+    ],
+    "usageNote": "Formal. Commonly used with nouns such as rules, laws, regulations, checks, controls, standards, and requirements.",
+    "synonyms": [
+      "strict",
+      "rigorous",
+      "tough"
+    ]
+  },
+  {
+    "id": "assault-weapons",
+    "term": "assault weapons",
+    "partOfSpeech": ["plural noun"],
+    "level": "unknown",
+    "definition": "Rapid-fire military-style firearms, especially semi-automatic rifles, designed to shoot many rounds quickly.",
+    "polishMeaning": [
+      "broń szturmowa",
+      "karabiny szturmowe"
+    ],
+    "examples": [
+      "Lawmakers are debating whether to ban the sale of assault weapons to civilians.",
+      "Public discussions about gun control frequently focus on restricting access to assault weapons."
+    ],
+    "collocations": [
+      "ban on assault weapons",
+      "sale of assault weapons",
+      "assault weapons ban",
+      "possess assault weapons"
+    ],
+    "usageNote": "Used mainly in political, legal, and media discussions, especially in the United States. The singular form 'assault weapon' is also used.",
+    "synonyms": [
+      "assault rifles",
+      "military-style firearms"
+    ]
+  },
+  {
+    "id": "spectrum",
+    "term": "spectrum",
+    "partOfSpeech": ["noun"],
+    "level": "B2",
+    "definition": "A wide, continuous range of related ideas, opinions, qualities, or conditions between two opposite extremes.",
+    "polishMeaning": [
+      "spektrum",
+      "szeroki zakres",
+      "wachlarz"
+    ],
+    "examples": [
+      "The panel invited guests from across the political spectrum to share their views.",
+      "The festival attracts audiences across a broad spectrum of ages and musical tastes."
+    ],
+    "collocations": [
+      "across the spectrum",
+      "political spectrum",
+      "a broad spectrum of",
+      "on the spectrum"
+    ],
+    "usageNote": "Also used in physics for the band of colours produced by light. In everyday and formal English, it is frequently paired with 'across', 'broad', or 'wide'.",
+    "synonyms": [
+      "range",
+      "span",
+      "scope"
+    ]
+  },
+  {
+    "id": "disparate",
+    "term": "disparate",
+    "partOfSpeech": ["adjective"],
+    "level": "C2",
+    "definition": "Completely different in kind or character, so that things are difficult to compare or combine.",
+    "polishMeaning": [
+      "odmienny",
+      "rozbieżny",
+      "całkowicie różny",
+      "niejednorodny"
+    ],
+    "examples": [
+      "The project brings together experts from disparate fields such as medicine, law, and design.",
+      "It was difficult to unify such disparate groups into a single coherent organisation."
+    ],
+    "collocations": [
+      "disparate groups",
+      "disparate elements",
+      "disparate sources",
+      "bring together disparate"
+    ],
+    "usageNote": "Formal. Usually describes plural nouns (groups, ideas, backgrounds, sources) to emphasise that they are fundamentally different. Do not confuse it with 'desperate' (zdesperowany).",
+    "synonyms": [
+      "diverse",
+      "distinct",
+      "contrasting"
+    ]
   }
 ]
